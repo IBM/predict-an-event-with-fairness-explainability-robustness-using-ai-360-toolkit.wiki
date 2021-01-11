@@ -18,8 +18,9 @@ Build an AI powered chatbot with Watson Assistant
 
 > Provide names and IBM email addresses.
 
-* IBMer1 <ibmer2@ibm.com>
-* IBMer2 <ibmer2@ibm.com>
+* Sharath Kumar RK <sharrkum@in.ibm.com>
+* Neha Setia <neha1221@in.ibm.com>
+* Manjula Hosurmath <mhosurma@in.ibm.com>
 
 # URLs
 

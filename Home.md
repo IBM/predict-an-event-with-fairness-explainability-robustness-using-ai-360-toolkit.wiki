@@ -4,15 +4,11 @@
 
 # Short title
 
-> Provide a suggested short title with a maximum of 10 words. The short title must start with a task- or goal-oriented verb; for example, "Build" "Create" "Detect" "Analyze" "Implement" "Write". You can include technologies (e.g. "blockchain"), but no product names.
-
-Build a chatbot
+Predict an event with fairness, explainability & robustness using AI fairness 360 toolkit.
 
 # Long title
 
-> Expand on the short title, focusing on open source or generic tools and programs. Include IBM product names only if that product is required in the pattern and cannot be substituted.
-
-Build an AI powered chatbot with Watson Assistant
+Build predictive model demonstrating fairness, explainability & robustness features using AI fairness 360 toolkit.
 
 # Author
 
@@ -26,7 +22,7 @@ Build an AI powered chatbot with Watson Assistant
 
 ### Github repo
 
-> "Get the code": Provide the link to GitHub repo for the code.
+> "Get the code": https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit
 
 * GitHub URL
 
@@ -34,76 +30,190 @@ Build an AI powered chatbot with Watson Assistant
 
 > "View the demo": Provide the link to YouTube video of a recorded demo of the pattern. This is STRONGLY recommended. If you have other videos of demos or running apps, describe them here and add the URL below.
 
-* Video URL
-* Demo URL
+* Video URL - NA
+* Demo URL -- NA
 
 # Summary
 
-> Expand on the long-title and provide context; This summary of the pattern will help the audience decide whether they should keep reading. The summary will be used to create the meta-description and excerpt, so be concise (2-3 sentences) and use keywords throughout.
+In this Code Pattern, we will use diabetes data to predict whether a person is prone to have diabetes or not. We will explore Fairness, explainability & robustness of the predictive models and enhance the effectiveness of the AI predictive system.
 
-> *Write 2-3 short sentences.*
+The Code Pattern demonstrates the end-to-end solution :
+
+Check the Fairness of the Diabetes Dataset using the Fairness Tool kit.
+Develop the Model.
+Explain the Model using the Explainability toolkit.
+
+The Code Pattern shares the generic code template for the entire end-to-end process of the above three steps. Therefore, it can used to plugin any Dataset that a developer wants to explore the fairness and explainability for.
 
 # Technologies
 
-> Provide the broad categories of technology used or demonstrated in your pattern. IBM Developer uses a standard list of essential and trending technologies identified by OMs, editors, and stakeholders. The first technology that you list will be considered the primary technology.
-
-> To view all components see [https://developer.ibm.com/technologies/](https://developer.ibm.com/technologies/).
-
-* Technology1
-* Technology2
+* [Artificial Intelligence](https://developer.ibm.com/technologies/artificial-intelligence/)
+* [Machine Learning](https://developer.ibm.com/technologies/machine-learning/)
+* [Deep Learning](https://developer.ibm.com/technologies/deep-learning/)
+* [Data Science](https://developer.ibm.com/technologies/data-science/)
 
 # Description
 
-> Tell the story of your code pattern: describe the problem and who might encounter it; why is your pattern the right way to overcome the challenge? Highlight interesting code features and wherever possible, describe real-world situations where a developer will benefit from using the pattern. DO NOT include detailed technical steps, instructions, and commands; they will be provided in the readme file for your code.
+## What is Fairness?
+Fairness is the process of understanding bias introduced by your data, and ensuring your model provides equitable predictions across all demographic groups. Rather than thinking of fairness as a separate initiative, it’s important to apply fairness analysis throughout your entire ML process, making sure to continuously reevaluate your models from the perspective of fairness and inclusion. This is especially important when AI is deployed in critical business processes, like credit application reviews and fraud detection, that affect a wide range of end users. 
 
-> *Write 3-4 paragraphs.*
+## How does the fairness algorithm work?
+
+The bias mitigation algorithm can be applied in three different stages of model building. These stages are `pre-processing, in-processing & post-processing.` The below diagram demonstrates how it works. 
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/aif-360-flow.png)
+
+The AIF360 Python package contains nine different algorithms, developed by the broader algorithmic fairness research community, to mitigate that unwanted bias. They can all be called in a standard way, very similar to scikit-learn’s fit/predict paradigm. 
+
+
+## What is Explainability? 
+Explainability of a Machine Learning Model refers to unveiling of the black box model which just makes the prediction or give the recommendation to the White box which actually gives the details of the underlying mechanism and pattern identified by the model for a particular Dataset. There are multiple reasons why we need to understand the underlying mechanism of the Machine learning Models
+- Human Readability.
+- Bias Mitigation.
+- Justifiability.
+- Interpretability.
+
+<img src="https://github.com/IBM/unveiling-machine-fraud-prediction-decision-with-ai-explainability-360/blob/main/doc/source/images/AIX360_1.png" width="1000" height="700" />
+
+## How does Explainability work? 
+[AI Explainability 360](http://aix360.mybluemix.net/), a comprehensive open source toolkit of state-of-the-art algorithms that support the interpretability and explainability of machine learning models. Currently, AI explainability 360 toolkit provides eight state-of-the-art explainability algorithms that can add transparency throughout AI systems. Depending on the requirement and subjected to the problem statement you can choose them appropriately. The algorithms are explained in detail on this [link.](https://aix360.mybluemix.net/))
+
 
 # Flow
 
-> Provide a draft architecture diagram followed by the flow steps; the architecture diagram needs to show a complete set of people, components, and technologies covered by your pattern; add numbers to the diagram that correspond with the written flow steps. The flow steps provide the  details of what happens at each stage, and the tasks performed by each component or technology; these are not steps to reproduce the code, but a description of the architecture of the code.
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/architecture.png)
 
-> Upload a draft architecture diagram to this issue. Remember to include numbers in the diagram to represent the flow steps that you provide below the diagram. A graphic designer will use your draft to create the production-ready image.
-
-1. Flow step 1
-2. Flow step 2
-3. Flow step 3
+1. Log in to Watson Studio powered by spark, initiate Cloud Object Storage, and  create a project.
+2. Upload the .csv data file to Object Storage.
+3. Load the Data File in Watson Studio Notebook.
+4. Install `aif 360` and `aix 360` Toolkit in the Watson Studio Notebook. 
+5. Analyze the results after applying the bias mitigation algorithm during pre-processing, in-processing & post-processing stages.
 
 # Instructions
 
-> Provide the high-level technical steps that a developer will complete in the pattern (the details for these steps will appear in the readme file). For example, if the developer needs to install and configure a program, step one might be "Download the code from GitHub" and step 2 might be "Configure the code on your local drive." You would provide the full technical details on how to configure the code in the readme file.
+Steps using AIF & AIX 360 toolkits on Watson Studio
 
-> Find the detailed steps for this pattern in the [readme file](<URL for the README.md file in your GitHub repo>). The steps will show you how to:
 
-1. Step 1
-2. Step 2
-3. Step 3
-4. Step 4
+1. [Create an account with IBM Cloud](#1-create-an-account-with-ibm-cloud)
+1. [Create a new Watson Studio project](#2-create-a-new-watson-studio-project)
+1. [Add Data](#3-add-data)
+1. [Create the notebook](#4-create-the-notebook)
+1. [Insert the data as dataframe](#5-insert-the-data-as-dataframe)
+1. [Run the notebook](#6-run-the-notebook)
+1. [Analyze the results](#7-analyze-the-results)
+
+## 1. Create an account with IBM Cloud
+
+Sign up for IBM [**Cloud**](https://console.bluemix.net/). By clicking on create a free account you will get 30 days trial account.
+
+## 2. Create a new Watson Studio project
+
+Sign up for IBM's [Watson Studio](http://dataplatform.cloud.ibm.com/). 
+
+Click on New Project and select per below.
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/create_prj.png)
+
+Define the project by giving a Name and hit 'Create'.
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/def-prj.png)
+
+## 3. Add Data
+
+[Clone this repo](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit)
+Navigate to [data/assets](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/tree/main/data/assets) and save the file by name `diabetes_data.csv` on the disk. The zip file `Pipeline_LabelEncoder-0.1.zip` also needs to be saved onto the disk. 
+
+Click on Assets and select Browse and add the csv file from your file system. Repeat the step and add the zip file as an asset. 
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/add_asset.png)
+
+## 4. Create the notebook
+
+* Open [IBM Watson Studio](https://dataplatform.ibm.com).
+* Go to the project and click on Add 
+* Click on `Create notebook` to create a notebook.
+* Select the `From URL` tab.
+* Enter a name for the notebook.
+* Optionally, enter a description for the notebook.
+* Enter this Notebook URL for Fairness : https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/notebooks/Fairness.ipynb
+* Enter this Notebook URL for Explainability & Robustness : https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/notebooks/Explainability.ipynb
+* Select the runtime (2 vCPU and 8 GB RAM.)
+* Click the `Create` button.
+
+After the notebooks are imported, click on `Not Trusted` and select the option as Yes to trust the source of the notebooks.
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/not_trusted.png)
+
+`This notebook has been created to demonstrate the steps for building the model using Watson Studio platform for fraud prediction usecase. For other usecases, the notebook has to be modified to read the new dataset and the same steps can be executed.`
+
+## 5. Insert the data as dataframe
+
+Click on 0010 icon at the top right side which will bring up the data assets tab.
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/add.png)
+
+Click on Insert to code dropdown and select the option Insert Pandas Dataframe.
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/insert_dataframe.png)
+
+## 6. Run the notebook
+
+When a notebook is executed, what is actually happening is that each code cell in
+the notebook is executed, in order, from top to bottom.
+
+Each code cell is selectable and is preceded by a tag in the left margin. The tag
+format is `In [x]:`. Depending on the state of the notebook, the `x` can be:
+
+* A blank, this indicates that the cell has never been executed.
+* A number, this number represents the relative order this code step was executed.
+* A `*`, this indicates that the cell is currently executing.
+
+There are several ways to execute the code cells in your notebook:
+
+* One cell at a time.
+  * Select the cell, and then press the `Play` button in the toolbar.
+* Batch mode, in sequential order.
+  * From the `Cell` menu bar, there are several options available. For example, you
+    can `Run All` cells in your notebook, or you can `Run All Below`, that will
+    start executing from the first cell under the currently selected cell, and then
+    continue executing all cells that follow.
+
+## 7. Analyze the results
+
+After we run all cells in the notebook, the results are displayed at the end of each notebook per below.
+
+**Fairness Results**
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/fairness_res.png)
+
+**Explainability Results**
+
+![](https://github.com/IBM/predict-an-event-with-fairness-explainability-robustness-using-ai-360-toolkit/blob/main/doc/source/images/explainability_res.png)
 
 # Components and services
 
-> List all components and services that play a prominent role in your pattern. Components are IBM products, any open source project, or solutions that are NOT IBM Cloud Services. Services are services available in the IBM Cloud (public) Catalog.
+* [IBM Watson Studio](https://www.ibm.com/cloud/watson-studio): Analyze data using RStudio, Jupyter, and Python in a configured, collaborative environment that includes IBM value-adds, such as managed Spark.
 
-> To view all components see [http://developer.ibm.com/components](http://developer.ibm.com/components).
+* [IBM AI Fairness 360 toolkit](https://www.ibm.com/blogs/research/2018/09/ai-fairness-360/): AI Fairness 360 (AIF360), a comprehensive open-source toolkit of metrics to check for unwanted bias in datasets and machine learning models, and state-of-the-art algorithms to mitigate such bias. 
 
-> To view services, see [https://console.bluemix.net/catalog/](https://console.bluemix.net/catalog/)
+* [IBM AI Explainability 360 ](https://www.ibm.com/blogs/research/2019/08/ai-explainability-360/): The AI Explainability 360 toolkit is an open-source library that supports interpretability and explainability of datasets and machine learning models. The AI Explainability 360 Python package includes a comprehensive set of algorithms that cover different dimensions of explanations along with proxy explainability metrics.
 
-* Component1
-* Component2
-* Service 1
-* Service 2
+* [IBM Adverserial Robustness ](https://github.com/Trusted-AI/adversarial-robustness-toolbox): Adversarial Robustness Toolbox (ART) is a Python library for Machine Learning Security. ART provides tools that enable developers and researchers to defend and evaluate Machine Learning models and applications against the adversarial threats of Evasion, Poisoning, Extraction, and Inference.
+
+* [IBM Cloud Object Storage](https://console.bluemix.net/catalog/services/cloud-object-storage): An IBM Cloud service that provides an unstructured cloud data store to build and deliver cost effective apps and services with high reliability and fast speed to market. This code pattern uses Cloud Object Storage.
 
 # Runtimes
 
 > Indicate languages or environments your pattern code requires, if applicable. (java, javascript/node, .net, swift, go, php, python, ruby, etc.)
 
-* Runtime1
+* Python
 
 # Related IBM Developer content
 
 > List any IBM Developer resources that are closely related to this pattern, such as other patterns, blog posts, tutorials, etc..
 
-* [title](url): description
-* [title](url): description
+* [Bias mitigation of AI models](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360) 
+* [Make AI models explainable](https://github.com/IBM/unveiling-machine-fraud-prediction-decision-with-ai-explainability-360)
 
 # Related links
 
